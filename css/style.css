@@ -1,0 +1,181 @@
+/* style.css — PULSE visual shell.
+ * Pure black background, thin 1px white/gray strokes, monospace type.
+ * The accent color is NOT defined here: main.js writes constants.js
+ * ACCENT_COLOR into --accent at startup; this file only consumes
+ * var(--accent), reserved for active playhead cells and the play state.
+ */
+
+:root {
+  /* --accent is set at runtime by main.js from constants.js */
+  --stroke: #666;
+  --stroke-bright: #fff;
+  --dim: 0.35;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: #000;
+  color: #fff;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* ---- HUD header: title, BPM slider + readout, play/stop ---- */
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--stroke);
+}
+
+#title {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+}
+
+#bpm-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 12px;
+}
+
+#bpm-slider {
+  width: 160px;
+}
+
+#bpm-readout {
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#play-toggle {
+  background: none;
+  border: 1px solid var(--stroke-bright);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+
+#play-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---- Track rack: one row per track ---- */
+#rack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 14px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.track.muted {
+  opacity: var(--dim);
+}
+
+.track .label {
+  width: 6ch;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #aaa;
+}
+
+.cells {
+  display: flex;
+  gap: 4px;
+}
+
+.cell {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 1px solid var(--stroke);
+  padding: 0;
+  cursor: pointer;
+}
+
+.cell.on {
+  border-color: var(--stroke-bright);
+  background: var(--stroke-bright);
+}
+
+.cell.playhead {
+  /* current step under the playhead — the only accent use in the grid */
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cell.on.playhead {
+  background: var(--accent);
+}
+
+.mute,
+.step-count {
+  background: none;
+  border: 1px solid var(--stroke);
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.mute[aria-pressed="true"] {
+  border-color: var(--stroke-bright);
+}
+
+.step-count {
+  width: 44px;
+  text-align: center;
+  cursor: text;
+}
+
+/* ---- Hint footer ---- */
+#hint {
+  padding: 10px 14px;
+  font-size: 11px;
+  color: var(--stroke);
+}
+
+/* ---- Responsive down to ~360px ---- */
+@media (max-width: 480px) {
+  #hud {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  #bpm-slider {
+    width: 100px;
+  }
+
+  #rack {
+    gap: 8px;
+  }
+
+  .cells {
+    gap: 3px;
+  }
+
+  .cell {
+    width: 20px;
+    height: 20px;
+  }
+}

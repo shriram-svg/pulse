@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PULSE</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="hud">
+    <span id="title">PULSE</span>
+    <label id="bpm-control">
+      BPM
+      <input type="range" id="bpm-slider" min="40" max="240" value="120">
+      <output id="bpm-readout" for="bpm-slider">120</output>
+    </label>
+    <button type="button" id="play-toggle" aria-pressed="false">PLAY</button>
+  </header>
+
+  <main id="rack" aria-label="track rack">
+    <!-- js/ui/grid.js renders one row per track here -->
+  </main>
+
+  <footer id="hint">space: play/stop &middot; click: toggle step</footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
